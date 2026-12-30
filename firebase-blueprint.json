@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with role, active status, language, and risk preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "email": { "type": "string", "description": "Verified email address (PII, owner/admin only)." },
+        "displayName": { "type": "string", "description": "Display name shown in profile." },
+        "role": { "type": "string", "enum": ["USER", "SUPER_ADMIN"], "description": "System role; client cannot self-promote." },
+        "active": { "type": "boolean", "description": "Whether account is active; admin controlled." },
+        "language": { "type": "string", "enum": ["pt", "en"], "description": "Preferred UI language." },
+        "accountBalance": { "type": "number", "description": "Reference account balance ($10-$50 default range)." },
+        "riskPercent": { "type": "number", "description": "Risk percentage per trade." },
+        "maxDailyLossPercent": { "type": "number", "description": "Maximum daily loss percentage." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": ["userId", "email", "displayName", "role", "active", "language", "createdAt", "updatedAt"]
+    },
+    "TradingSignal": {
+      "title": "TradingSignal",
+      "description": "Quantitative BUY, SELL, or WAIT trading signal calculated from live market candles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "marketName": { "type": "string" },
+        "provider": { "type": "string" },
+        "direction": { "type": "string", "enum": ["BUY", "SELL", "WAIT"] },
+        "entry": { "type": "number" },
+        "originalEntry": { "type": "number", "description": "Immutable confirmed original entry price; never overwritten by live ticks." },
+        "entryZoneLow": { "type": "number" },
+        "entryZoneHigh": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "tp1": { "type": "number" },
+        "tp2": { "type": "number" },
+        "tp3": { "type": "number" },
+        "riskReward": { "type": "number" },
+        "confidenceScore": { "type": "integer" },
+        "timeframe": { "type": "string" },
+        "confirmationCandleEpoch": { "type": "integer" },
+        "createdAtEpochMs": { "type": "integer" },
+        "strategyVersion": { "type": "string" },
+        "isProvisional": { "type": "boolean" },
+        "missedEntryReason": { "type": "string" },
+        "invalidationReason": { "type": "string" },
+        "smcSummary": { "type": "string" },
+        "scenarioSummary": { "type": "string" },
+        "uncertaintyLevel": { "type": "string" },
+        "explanationSource": { "type": "string" },
+        "explanationPt": { "type": "string" },
+        "explanationEn": { "type": "string" },
+        "status": { "type": "string", "enum": ["PROVISIONAL", "CONFIRMED", "WAITING_FOR_ENTRY", "ENTRY_REACHED", "ACTIVE", "TP1_HIT", "TP2_HIT", "TP3_HIT", "STOP_LOSS_HIT", "CANCELLED", "MISSED_ENTRY", "EXPIRED", "WAIT", "ENTRY_HIT", "SL_HIT", "INVALIDATED"] },
+        "setupType": { "type": "string" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "dedupKey": { "type": "string" },
+        "marketCondition": { "type": "string" },
+        "stateHistory": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "marketName", "direction", "entry", "stopLoss", "tp1", "tp2", "tp3", "riskReward", "confidenceScore", "timeframe", "explanationPt", "explanationEn", "status", "createdAt", "updatedAt"]
+    },
+    "DemoTrade": {
+      "title": "DemoTrade",
+      "description": "Isolated virtual paper-trading position using live market prices; never executes real orders.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "marketName": { "type": "string" },
+        "direction": { "type": "string", "enum": ["BUY", "SELL"] },
+        "entryPrice": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "takeProfit": { "type": "number" },
+        "lotSize": { "type": "number" },
+        "contractValue": { "type": "number" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED", "TP_HIT", "SL_HIT"] },
+        "exitPrice": { "type": "number" },
+        "realizedPnl": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "marketName", "direction", "entryPrice", "stopLoss", "takeProfit", "lotSize", "contractValue", "status", "exitPrice", "realizedPnl", "createdAt", "updatedAt"]
+    },
+    "ScreenshotAnalysis": {
+      "title": "ScreenshotAnalysis",
+      "description": "Gemini Vision analysis result for an uploaded chart screenshot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "detectedSymbol": { "type": "string" },
+        "timeframe": { "type": "string" },
+        "direction": { "type": "string", "enum": ["BUY", "SELL", "WAIT"] },
+        "confidenceScore": { "type": "integer" },
+        "trendBias": { "type": "string" },
+        "priceStructure": { "type": "string" },
+        "supportLevels": { "type": "string" },
+        "resistanceLevels": { "type": "string" },
+        "visibleIndicators": { "type": "string" },
+        "entryPrice": { "type": "number" },
+        "stopLoss": { "type": "number" },
+        "tp1": { "type": "number" },
+        "tp2": { "type": "number" },
+        "tp3": { "type": "number" },
+        "explanationPt": { "type": "string" },
+        "explanationEn": { "type": "string" },
+        "sufficientData": { "type": "boolean" },
+        "liveComparison": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "detectedSymbol", "direction", "confidenceScore", "explanationPt", "explanationEn", "sufficientData", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "User trading signal alert notification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "eventType": { "type": "string" },
+        "symbol": { "type": "string" },
+        "titlePt": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "bodyPt": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "eventType", "symbol", "titlePt", "titleEn", "bodyPt", "bodyEn", "read", "createdAt"]
+    },
+    "MarketInstrument": {
+      "title": "MarketInstrument",
+      "description": "Global market configuration managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string" },
+        "displayName": { "type": "string" },
+        "provider": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "minStake": { "type": "number" },
+        "pipSize": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["symbol", "displayName", "provider", "enabled", "updatedAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global scanner and application settings controlled by Super Admin.",
+      "type": "object",
+      "properties": {
+        "scannerIntervalSeconds": { "type": "integer" },
+        "minConfidenceThreshold": { "type": "integer" },
+        "autoScanEnabled": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["scannerIntervalSeconds", "minConfidenceThreshold", "autoScanEnabled", "maintenanceMode", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit trail record.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "target", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and risk preferences."
+    },
+    "/users/{userId}/signals/{signalId}": {
+      "schema": { "$ref": "#/entities/TradingSignal" },
+      "description": "User's scanned active and historical trading signals."
+    },
+    "/users/{userId}/screenshotAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/ScreenshotAnalysis" },
+      "description": "User's Gemini Vision screenshot chart analysis history."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User's bilingual trading signal notifications."
+    },
+    "/markets/{symbolId}": {
+      "schema": { "$ref": "#/entities/MarketInstrument" },
+      "description": "Global enabled trading instruments."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global scanner and system configuration."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative audit logs."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Trusted administrator registry."
+    }
+  }
+}

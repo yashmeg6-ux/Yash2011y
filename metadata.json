@@ -1,0 +1,6 @@
+{
+  "name": "Trading Scanner Pro AI",
+  "description": "Institutional AI-powered trading signals terminal with live Deriv WebSocket feeds, multi-timeframe technical scanning, Gemini Vision chart screenshot analysis, risk calculator, bilingual PT/EN UI, and role-based super admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
